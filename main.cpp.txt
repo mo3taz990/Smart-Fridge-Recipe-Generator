@@ -1,0 +1,110 @@
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+static int counter = 1;
+
+class Recipe;
+
+class FoodItem      // كلاس الذى يحتوى على محتويات الاكل
+{
+private:
+	string NameFoad;      //اسم الصنف 
+	int day;       // يوم انتاج الصنف
+	int month;    //شهر انتاج الصنف
+	int year;     //سنه انتاج الصنف
+	float calories;    //عدد السعرات بتاعت الاكل
+	int quantity; //كميه الصنف
+
+public:
+	FoodItem()   //  لادخال البيانات (defult constructor)
+	{
+		 NameFoad = "Unknown";
+		 day = 0;
+		 month = 0;
+		 year = 0;
+		 calories = 0;
+		 quantity = 0;
+	}
+
+	void inputItem()
+	{
+		cout << "Enter the name of item  " <<counter<<endl;
+		cin >> NameFoad;
+		cout << "Enter expiry day :" << counter << endl;
+		cin >> day;
+		cout << "Enter expiry month :" << counter << endl;
+		cin >> month;
+		cout << "Enter expiry year :" << counter << endl;
+		cin >> year;
+		cout << "Enter the calories of the food type :" << counter << endl;
+		cin >> calories;
+		cout << "Enter the quantity of the food type :" << counter << endl;
+		cin >> quantity;
+		counter++;
+	}
+	friend void checkRecipe(FoodItem ob1[], Recipe ob2);
+
+
+}; 
+
+class Recipe  //الكلاس الذى يحتوى على الوصفه تبع الاكله
+{
+private:
+	string recipeName;    // اسم الوصفه 
+	FoodItem requiredItems[3]; // مصفوفة المكونات المطلوبة (حجمها 3 مثلاً)
+	int itemCount; // عدد العناصر
+
+public:
+
+	Recipe()
+	{
+		cout << "Enter the recipeName of the food type :" << counter << endl;
+		cin >> recipeName;
+		itemCount = 3;
+		for (int i = 0; i < itemCount; i++)
+		{
+			cout << "Item :" << (i + 1)  << endl;
+			requiredItems[i].inputItem();	
+		}
+	}
+    
+	friend void checkRecipe(FoodItem ob1[], Recipe ob2);
+};
+
+void checkRecipe(FoodItem ob1[], Recipe ob2)
+{
+	for (int i = 0; i < 3; i++)
+	{
+		if (ob1[i].NameFoad == ob2.requiredItems[i].NameFoad)
+		{
+			if (ob1[i].quantity >= ob2.requiredItems[i].quantity)
+			{
+				cout << ob2.requiredItems[i].NameFoad << " is available and enough!\n";
+			}
+			else
+			{
+				cout << "Not enough " << ob2.requiredItems[i].NameFoad << "!\n";
+			}
+		}
+		else
+		{
+			cout << ob2.requiredItems[i].NameFoad << " is missing!\n";
+		}
+	}
+}
+int main()
+{
+	cout << "_________The components contained in the refrigerator_______" << endl;
+	FoodItem ob[3];
+	for (int i = 0;i < 3;i++)
+	{
+		ob[i].inputItem() ;
+	}
+	cout << "________ Enter Recipe Details _________" << endl;
+	Recipe ob1;
+
+	cout << "________Checking Recipe ___________" << endl;
+	checkRecipe(ob, ob1);
+}
